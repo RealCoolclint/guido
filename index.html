@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com;
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://realcoolclint.github.io;
+  font-src 'self' https://fonts.gstatic.com https://realcoolclint.github.io;
+  img-src 'self' data: https://raw.githubusercontent.com; media-src 'self';">
+<link rel="stylesheet" href="https://realcoolclint.github.io/tranquility-core/tranquility-core.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
+<script>window.APP_VERSION = 'V0.17.12.26';</script>
+<title>GUIDO — Fiches plateau</title>
+<style>
+/* Aucun token redéfini : tout passe par tranquility-core.css (valeurs de repli seulement si le CSS distant ne charge pas) */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg-primary, #0a0f1e); color: var(--text-primary, #f0f4ff); font-family: 'Lato', sans-serif; }
+.app { display: grid; grid-template-columns: 420px 1fr; grid-template-rows: auto 1fr; height: 100vh; }
+header.top { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 16px; padding: 18px 24px; border-bottom: 1px solid var(--border, rgba(255,255,255,.08)); }
+header.top h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; }
+header.top .sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary, #94a3b8); }
+header.top .ver { margin-left: auto; font-size: 10px; color: var(--text-secondary, #94a3b8); letter-spacing: 1px; }
+
+aside.panel { overflow-y: auto; padding: 20px 24px; border-right: 1px solid var(--border, rgba(255,255,255,.08)); background: var(--bg-secondary, #0f172a); display: flex; flex-direction: column; gap: 18px; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary, #94a3b8); margin-bottom: 8px; }
+
+.drop { display: block; border: 1.5px dashed var(--border, rgba(255,255,255,.15)); border-radius: var(--radius-lg, 16px); padding: 26px 16px; text-align: center; cursor: pointer; transition: var(--transition, 250ms cubic-bezier(0.4,0,0.2,1)); background: var(--bg-tertiary, #1e293b); }
+.drop:hover, .drop.over { border-color: var(--accent, #3b82f6); }
+.drop strong { display: block; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+.drop span { font-size: 12px; color: var(--text-secondary, #94a3b8); }
+.drop .file { margin-top: 10px; font-size: 12px; color: var(--accent, #3b82f6); }
+
+textarea#src { width: 100%; min-height: 300px; resize: vertical; background: var(--bg-tertiary, #1e293b); color: var(--text-primary, #f0f4ff); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 10px; padding: 12px; font-family: 'Lato', sans-serif; font-size: 12.5px; line-height: 1.5; }
+.help { font-size: 11.5px; line-height: 1.6; color: var(--text-secondary, #94a3b8); }
+.help b { color: var(--text-primary, #f0f4ff); }
+
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg { display: flex; border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 10px; overflow: hidden; }
+.seg button { background: transparent; color: var(--text-secondary, #94a3b8); border: 0; padding: 8px 12px; font-family: 'Lato', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: var(--transition, 250ms cubic-bezier(0.4,0,0.2,1)); }
+.seg button.on { background: var(--accent, #3b82f6); color: #fff; }
+.slider { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.slider input { flex: 1; accent-color: var(--accent, #3b82f6); }
+.slider output { min-width: 48px; text-align: right; font-weight: 700; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
+.check input { accent-color: var(--accent, #3b82f6); }
+
+.btn-print { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: var(--accent, #3b82f6); color: #fff; font-family: 'Lato', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: var(--transition, 250ms cubic-bezier(0.4,0,0.2,1)); }
+.btn-print:disabled { opacity: .35; cursor: default; }
+.stats { font-size: 12px; color: var(--text-secondary, #94a3b8); text-transform: uppercase; letter-spacing: 1px; }
+
+main.preview { overflow: auto; padding: 28px; }
+.empty { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-secondary, #94a3b8); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; line-height: 2; }
+#cards { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.wrap { position: relative; }
+.wrap .warn { position: absolute; top: -10px; left: -10px; background: var(--warning, #f59e0b); color: #000; font-size: 10px; font-weight: 900; letter-spacing: 1px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; z-index: 2; }
+
+/* ===== LA FICHE (objet papier : fond blanc assumé, c'est l'impression) ===== */
+.fiche { width: var(--cw); height: var(--ch); background: #fff; color: #111; font-family: 'Lato', sans-serif; font-size: var(--fs, 13pt); line-height: 1.28; padding: 6mm 7mm 5mm; display: flex; flex-direction: column; overflow: hidden; }
+#cards .fiche { box-shadow: 0 8px 30px rgba(0,0,0,.45); border-radius: 3px; }
+.fiche.over { outline: 3px solid var(--warning, #f59e0b); }
+.f-head { display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.5pt; text-transform: uppercase; color: #666; border-bottom: .3mm solid #111; padding-bottom: 1.5mm; }
+.f-num { font-size: 15pt; font-weight: 900; color: #111; letter-spacing: 0; }
+.f-num small { font-size: 8pt; color: #888; font-weight: 700; }
+.f-title { font-size: 1.05em; font-weight: 900; text-transform: uppercase; letter-spacing: .5pt; margin: 2.5mm 0 2mm; line-height: 1.15; }
+.f-title .cont { font-size: 7.5pt; color: #888; letter-spacing: 1pt; margin-left: 2mm; }
+.f-body { flex: 1; min-height: 0; overflow: hidden; }
+.it { display: flex; gap: 2.2mm; margin-bottom: 2.4mm; }
+.it .n { flex: 0 0 auto; min-width: 6.5mm; font-weight: 900; font-size: .8em; padding-top: .15em; color: #111; }
+.it.q .t { font-weight: 400; }
+.it.txt .t { font-style: italic; color: #333; }
+.it.txt .n { visibility: hidden; }
+.it.cue { display: block; border: .35mm solid #111; padding: 1.2mm 2mm; font-size: .78em; font-weight: 900; letter-spacing: 1pt; text-transform: uppercase; text-align: center; }
+.f-foot { height: 5mm; display: flex; gap: 3mm; white-space: nowrap; align-items: flex-end; justify-content: space-between; font-size: 7pt; letter-spacing: 1pt; text-transform: uppercase; color: #888; border-top: .2mm solid #ccc; padding-top: 1mm; }
+.f-foot b { color: #111; }
+.f-foot .l { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.f-foot .r { flex: 0 0 auto; }
+
+#measure { position: absolute; left: -10000px; top: 0; visibility: hidden; }
+#print-root { display: none; }
+
+.gdo-toast { position: fixed; bottom: 24px; right: 24px; max-width: 380px; background: var(--bg-elevated, #283548); border: 1px solid var(--border, rgba(255,255,255,.08)); border-left: 3px solid var(--accent, #3b82f6); border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.45; opacity: 0; transform: translateY(12px); transition: var(--transition, 250ms cubic-bezier(0.4,0,0.2,1)); pointer-events: none; z-index: 50; }
+.gdo-toast.show { opacity: 1; transform: translateY(0); }
+.gdo-toast.err { border-left-color: var(--danger, #ef4444); }
+.gdo-toast code { font-family: 'Lato', sans-serif; font-weight: 900; letter-spacing: 1px; }
+
+/* ===== IMPRESSION ===== */
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { background: #fff !important; }
+  .app, .gdo-toast, #measure { display: none !important; }
+  #print-root { display: block; }
+  .sheet { width: 210mm; height: 297mm; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .sheet .fiche { position: absolute; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet.cut .fiche { outline: .2mm dashed #999; outline-offset: 0; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>GUIDO</h1>
+    <div class="sub">Recto cursu · Du conducteur à la fiche plateau 10 × 15</div>
+    <div class="ver" id="ver"></div>
+  </header>
+
+  <aside class="panel">
+    <div>
+      <div class="label">1 · Le conducteur</div>
+      <label class="drop" id="drop">
+        <strong>Glisse le conducteur ici</strong>
+        <span>Word (.docx) ou texte (.txt, .md) — ou clique pour choisir</span>
+        <div class="file" id="fname"></div>
+        <input type="file" id="file" accept=".docx,.txt,.md" hidden>
+      </label>
+    </div>
+
+    <div>
+      <div class="label">2 · Vérifie et ajuste le texte</div>
+      <textarea id="src" spellcheck="false" placeholder="Le texte du conducteur apparaît ici. Tu peux aussi le coller ou le taper directement."></textarea>
+      <div class="help">
+        <b># Titre</b> = nouvelle partie (nouvelle fiche) ·
+        <b>! TEXTE</b> = repère d'insert (extrait, jingle) ·
+        <b>TITRE : Nom</b> = invité en en-tête ·
+        une ligne = une question. Les lignes sans « ? » s'affichent en italique (texte de lancement). Force avec <b>? </b> ou <b>= </b> en début de ligne.
+      </div>
+    </div>
+
+    <div>
+      <div class="label">3 · Format</div>
+      <div class="row" style="margin-bottom:10px">
+        <div class="seg" id="seg-orient">
+          <button data-v="portrait" class="on">Portrait 10 × 15</button>
+          <button data-v="paysage">Paysage 15 × 10</button>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <div class="seg" id="seg-layout">
+          <button data-v="fill" class="on">Plusieurs fiches par A4</button>
+          <button data-v="one">1 fiche par A4</button>
+        </div>
+      </div>
+      <div class="slider" style="margin-bottom:8px"><span>TAILLE TEXTE</span><input type="range" id="fs" min="9" max="20" step="0.5" value="13"><output id="fs-o">13 pt</output></div>
+      <div class="slider" style="margin-bottom:10px"><span>MARGE A4</span><input type="range" id="mg" min="0" max="15" step="1" value="5"><output id="mg-o">5 mm</output></div>
+      <label class="check"><input type="checkbox" id="cut" checked> Traits de coupe</label>
+    </div>
+
+    <div>
+      <div class="stats" id="stats"></div>
+      <button class="btn-print" id="print" disabled style="margin-top:10px">Imprimer / PDF</button>
+      <div class="help" style="margin-top:8px">Les fiches sortent à leur taille réelle (10 × 15 cm), jamais agrandies. Dans la fenêtre d'impression : format A4, échelle 100 % (pas « Ajuster à la page »), marges « Aucune ». Pour un PDF, choisis « Enregistrer au format PDF ».</div>
+    </div>
+  </aside>
+
+  <main class="preview">
+    <div class="empty" id="empty">Aucun conducteur chargé<br>Glisse un fichier à gauche pour voir les fiches</div>
+    <div id="cards"></div>
+  </main>
+</div>
+
+<div id="measure"></div>
+<div id="print-root"></div>
+<div class="gdo-toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+(() => {
+const $ = (s) => document.querySelector(s);
+$('#ver').textContent = window.APP_VERSION;
+
+const state = { orient: 'portrait', layout: 'fill', fs: 13, margin: 5, cut: true, cards: [] };
+
+/* ---------- Messages lisibles + codes (GDO-xxx, catalogue : docs/GUIDO_CODES.md) ---------- */
+const CODES = {
+  'GDO-401': "Ce type de fichier n'est pas pris en charge. Utilise un Word (.docx) ou un texte (.txt, .md).",
+  'GDO-501': "Impossible de lire ce fichier Word. Ouvre-le dans Word, fais « Enregistrer sous » en .docx, puis réessaie.",
+  'GDO-502': "Le fichier est lu, mais aucun texte n'y a été trouvé.",
+  'GDO-402': "Un passage est trop long pour tenir sur une fiche (repéré en orange). Coupe-le en deux lignes ou baisse la taille du texte.",
+  'GDO-601': "Le module de lecture Word ne s'est pas chargé (connexion Internet ?). Tu peux coller le texte du conducteur directement dans la zone 2."
+};
+let toastT;
+function toast(msg, code) {
+  const t = $('#toast');
+  t.className = 'gdo-toast' + (code ? ' err' : '');
+  t.innerHTML = (code ? '<code>' + code + '</code> · ' : '') + esc(msg || CODES[code]);
+  requestAnimationFrame(() => t.classList.add('show'));
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 5200);
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Typographie française : espace insécable avant ? ! : ; » et après «
+const typo = (s) => esc(s).replace(/\s+([?!:;»])/g, '\u00A0$1').replace(/«\s+/g, '«\u00A0');
+
+/* ---------- Lecture du .docx ---------- */
+const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+async function readDocx(file) {
+  if (!window.JSZip) { toast(null, 'GDO-601'); return null; }
+  let xml;
+  try {
+    const zip = await JSZip.loadAsync(file);
+    xml = await zip.file('word/document.xml').async('string');
+  } catch (e) { toast(null, 'GDO-501'); return null; }
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  const paras = [];
+  for (const p of doc.getElementsByTagNameNS(W, 'p')) {
+    const st = p.getElementsByTagNameNS(W, 'pStyle')[0];
+    const style = st ? (st.getAttribute('w:val') || '') : '';
+    let text = '', allBold = true, hasText = false;
+    for (const r of p.getElementsByTagNameNS(W, 'r')) {
+      let rt = '';
+      for (const n of r.childNodes) {
+        if (n.localName === 't') rt += n.textContent;
+        else if (n.localName === 'tab' || n.localName === 'br') rt += ' ';
+      }
+      if (rt.trim()) {
+        hasText = true;
+        const b = r.getElementsByTagNameNS(W, 'b')[0];
+        const v = b ? b.getAttribute('w:val') : null;
+        if (!b || v === '0' || v === 'false') allBold = false;
+      }
+      text += rt;
+    }
+    text = text.replace(/\s+/g, ' ').trim();
+    if (hasText && text) paras.push({ text, style, bold: allBold });
+  }
+  return paras;
+}
+
+function parasToSource(paras, fallbackName) {
+  const out = [];
+  let i = 0, title = '';
+  if (paras[0] && /conducteur/i.test(paras[0].text)) {
+    title = paras[0].text.replace(/conducteur\s*[:\-–—]?\s*/i, '').trim();
+    i = 1;
+  }
+  out.push('TITRE : ' + (title || fallbackName));
+  out.push('');
+  for (; i < paras.length; i++) {
+    const { text, style, bold } = paras[i];
+    const isHeading = /heading|titre|title/i.test(style) || (bold && text.length < 90 && !text.includes('?'));
+    if (isHeading) { out.push(''); out.push('# ' + text); continue; }
+    if (isCue(text)) { out.push('! ' + text); continue; }
+    out.push(text);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+
+function isCue(t) {
+  if (/^(extrait|insert|sonore|jingle|archive|images?|vid[ée]o|habillage|plateau|générique)\b/i.test(t)) return true;
+  const letters = t.replace(/[^A-Za-zÀ-ÿ]/g, '');
+  return letters.length > 3 && t.length < 80 && t === t.toUpperCase();
+}
+function isQuestion(t) {
+  if (t.includes('?')) return true;
+  const last = t.split(/(?<=[.!])\s+/).pop();
+  return /^(raconte|décris|decris|explique|dis-nous|dis-moi|parle|montre)/i.test(last);
+}
+
+/* ---------- Source texte -> modèle ---------- */
+function parseSource(src) {
+  const model = { title: '', sections: [] };
+  let cur = null, n = 0;
+  const ensure = () => { if (!cur) { cur = { title: 'Lancement', items: [] }; model.sections.push(cur); } };
+  for (let line of src.split('\n')) {
+    line = line.trim();
+    if (!line) continue;
+    let m;
+    if ((m = line.match(/^titre\s*:\s*(.*)$/i))) { model.title = m[1].trim(); continue; }
+    if (line.startsWith('#')) { cur = { title: line.replace(/^#+\s*/, ''), items: [] }; model.sections.push(cur); continue; }
+    ensure();
+    if (line.startsWith('!')) { cur.items.push({ type: 'cue', text: line.replace(/^!\s*/, '') }); continue; }
+    let type;
+    if (line.startsWith('? ')) { type = 'q'; line = line.slice(2); }
+    else if (line.startsWith('= ')) { type = 'txt'; line = line.slice(2); }
+    else type = isQuestion(line) ? 'q' : 'txt';
+    cur.items.push(type === 'q' ? { type, text: line, n: ++n } : { type, text: line });
+  }
+  model.sections = model.sections.filter((s) => s.items.length);
+  return model;
+}
+
+/* ---------- Construction et découpage des fiches ---------- */
+const dims = () => state.orient === 'portrait' ? { w: 100, h: 150 } : { w: 150, h: 100 };
+
+function itemHTML(it) {
+  if (it.type === 'cue') return '<div class="it cue">' + typo(it.text) + '</div>';
+  return '<div class="it ' + it.type + '"><span class="n">' + (it.n || '') + '</span><span class="t">' + typo(it.text) + '</span></div>';
+}
+function newCard(meas, title, cont) {
+  const c = document.createElement('div');
+  c.className = 'fiche';
+  c.innerHTML = '<div class="f-head"><span class="who"></span><span class="f-num"></span></div>' +
+    '<div class="f-title">' + typo(title) + (cont ? '<span class="cont">(suite)</span>' : '') + '</div>' +
+    '<div class="f-body"></div><div class="f-foot"><span class="l"></span><span class="r"></span></div>';
+  meas.appendChild(c);
+  return c;
+}
+
+// Déborde si le bas du dernier élément dépasse le bas de la zone.
+// Marge de sécurité d'une ligne : l'impression espace les lignes un peu plus que l'écran.
+function overflows(body) {
+  const last = body.lastElementChild; if (!last) return false;
+  const b = body.getBoundingClientRect(), l = last.getBoundingClientRect();
+  const safety = state.fs * 1.333 * 1.6; // un peu plus d'une ligne, en px
+  return l.bottom > b.top + body.clientHeight - safety;
+}
+function paginate(model) {
+  const meas = $('#measure');
+  meas.innerHTML = '';
+  const { w, h } = dims();
+  meas.style.setProperty('--cw', w + 'mm'); meas.style.setProperty('--ch', h + 'mm'); meas.style.setProperty('--fs', state.fs + 'pt');
+  const cards = [];
+  model.sections.forEach((sec, si) => {
+    let card = newCard(meas, sec.title, false), body = card.querySelector('.f-body');
+    let meta = { el: card, si, over: false };
+    for (const it of sec.items) {
+      body.insertAdjacentHTML('beforeend', itemHTML(it));
+      if (overflows(body)) {
+        if (body.children.length > 1) {
+          const last = body.lastElementChild; body.removeChild(last);
+          cards.push(meta);
+          card = newCard(meas, sec.title, true); body = card.querySelector('.f-body');
+          body.appendChild(last);
+          meta = { el: card, si, over: false };
+        }
+        if (overflows(body)) meta.over = true;
+      }
+    }
+    cards.push(meta);
+  });
+  const total = cards.length, who = model.title || '';
+  cards.forEach((m, i) => {
+    m.el.querySelector('.who').textContent = who;
+    m.el.querySelector('.f-num').innerHTML = String(i + 1).padStart(2, '0') + ' <small>/ ' + String(total).padStart(2, '0') + '</small>';
+    const next = cards[i + 1];
+    const l = m.el.querySelector('.l'), r = m.el.querySelector('.r');
+    if (!next) { l.innerHTML = '<b>Fin du conducteur</b>'; }
+    else if (next.si === m.si) { l.innerHTML = 'Suite : <b>même partie</b>'; }
+    else { l.innerHTML = 'Ensuite : <b>' + esc(model.sections[next.si].title) + '</b>'; }
+    r.textContent = 'L\u2019Étudiant';
+    if (m.over) m.el.classList.add('over');
+  });
+  return cards;
+}
+
+/* ---------- Rendu écran + feuilles A4 ---------- */
+function render() {
+  const model = parseSource($('#src').value);
+  const has = model.sections.length > 0;
+  $('#empty').style.display = has ? 'none' : 'flex';
+  $('#print').disabled = !has;
+  const box = $('#cards'); box.innerHTML = '';
+  $('#print-root').innerHTML = '';
+  if (!has) { $('#stats').textContent = ''; state.cards = []; return; }
+
+  const cards = paginate(model);
+  state.cards = cards;
+  const { w, h } = dims();
+  box.style.setProperty('--cw', w + 'mm'); box.style.setProperty('--ch', h + 'mm'); box.style.setProperty('--fs', state.fs + 'pt');
+
+  let overCount = 0;
+  cards.forEach((m) => {
+    const wrap = document.createElement('div'); wrap.className = 'wrap';
+    if (m.over) { overCount++; wrap.innerHTML = '<div class="warn">Trop long</div>'; }
+    wrap.appendChild(m.el); box.appendChild(wrap);
+  });
+  $('#measure').innerHTML = '';
+
+  // Feuilles A4 : emplacements physiques calés en haut à droite.
+  // Mode « plusieurs » : 2 emplacements debout (10 × 15) en haut + 1 couché (15 × 10) en dessous.
+  // Une fiche dont le format ne correspond pas à l'emplacement est tournée de 90° (on la redresse après découpe).
+  const mg = state.margin, R = 210 - mg;
+  const S3 = [{ x: R - 200, y: mg, w: 100, h: 150 }, { x: R - 100, y: mg, w: 100, h: 150 }, { x: R - 150, y: mg + 150, w: 150, h: 100 }];
+  const S2 = [{ x: R - 100, y: mg, w: 100, h: 150 }, { x: R - 150, y: mg + 150, w: 150, h: 100 }];
+  const fits = (sl) => sl.every((o) => o.x >= mg - 0.01 && o.y + o.h <= 297 - mg + 0.01);
+  const slots = state.layout === 'one' ? [{ x: R - w, y: mg, w, h }] : (fits(S3) ? S3 : S2);
+  const per = slots.length;
+  const root = $('#print-root');
+  root.style.setProperty('--cw', w + 'mm'); root.style.setProperty('--ch', h + 'mm'); root.style.setProperty('--fs', state.fs + 'pt');
+  let sheet;
+  cards.forEach((m, i) => {
+    const k = i % per, o = slots[k];
+    if (k === 0) { sheet = document.createElement('div'); sheet.className = 'sheet' + (state.cut ? ' cut' : ''); root.appendChild(sheet); }
+    const clone = m.el.cloneNode(true); clone.classList.remove('over');
+    clone.style.left = o.x + 'mm'; clone.style.top = o.y + 'mm';
+    if (o.w !== w) { clone.style.transformOrigin = '0 0'; clone.style.transform = 'translateX(' + h + 'mm) rotate(90deg)'; }
+    sheet.appendChild(clone);
+  });
+
+  const sheets = Math.ceil(cards.length / per);
+  const qs = model.sections.reduce((a, s) => a + s.items.filter((x) => x.type === 'q').length, 0);
+  $('#stats').textContent = cards.length + ' fiche' + (cards.length > 1 ? 's' : '') + ' · ' + qs + ' questions · ' + sheets + ' feuille' + (sheets > 1 ? 's' : '') + ' A4';
+  if (overCount) toast(null, 'GDO-402');
+}
+
+let rt;
+const schedule = () => { clearTimeout(rt); rt = setTimeout(() => document.fonts.ready.then(render), 250); };
+
+/* ---------- Chargement fichier ---------- */
+async function load(file) {
+  if (!file) return;
+  const name = file.name, base = name.replace(/\.[^.]+$/, '').replace(/^conducteur[\s_-]*(interview[\s_-]*)?/i, '').replace(/[_-]+/g, ' ').trim();
+  let src = null;
+  if (/\.docx$/i.test(name)) {
+    const paras = await readDocx(file);
+    if (!paras) return;
+    if (!paras.length) { toast(null, 'GDO-502'); return; }
+    src = parasToSource(paras, base);
+  } else if (/\.(txt|md)$/i.test(name)) {
+    const t = await file.text();
+    if (!t.trim()) { toast(null, 'GDO-502'); return; }
+    src = /^titre\s*:/im.test(t) ? t : 'TITRE : ' + base + '\n\n' + t.replace(/^#{1,6}\s*/gm, '# ');
+  } else { toast(null, 'GDO-401'); return; }
+  $('#src').value = src;
+  $('#fname').textContent = name;
+  render();
+  toast('Conducteur chargé. Vérifie le texte à gauche : chaque modification met les fiches à jour.');
+}
+
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach((e) => drop.addEventListener(e, (ev) => { ev.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', (ev) => load(ev.dataTransfer.files[0]));
+// Dépose aussi acceptée n'importe où dans la fenêtre
+document.addEventListener('dragover', (e) => e.preventDefault());
+document.addEventListener('drop', (e) => { e.preventDefault(); if (!drop.contains(e.target)) load(e.dataTransfer.files[0]); });
+$('#file').addEventListener('change', (e) => load(e.target.files[0]));
+$('#src').addEventListener('input', schedule);
+
+function seg(id, key) {
+  $(id).addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    $(id).querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    state[key] = b.dataset.v; schedule();
+  });
+}
+seg('#seg-orient', 'orient'); seg('#seg-layout', 'layout');
+$('#fs').addEventListener('input', (e) => { state.fs = +e.target.value; $('#fs-o').textContent = state.fs + ' pt'; schedule(); });
+$('#mg').addEventListener('input', (e) => { state.margin = +e.target.value; $('#mg-o').textContent = state.margin + ' mm'; schedule(); });
+$('#cut').addEventListener('change', (e) => { state.cut = e.target.checked; schedule(); });
+$('#print').addEventListener('click', () => window.print());
+})();
+</script>
+</body>
+</html>
