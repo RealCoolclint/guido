@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "lato",
+        "createdAt": "2026-12-18T17:33:22.166Z",
+        "reason": "Charte Tranquility Suite (tranquility-core.css) : la Suite prime sur le goût par défaut du détecteur. Lato est la police officielle de la Tranquility Suite."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T17:33:22.188Z",
+        "reason": "Charte Tranquility Suite (tranquility-core.css) : la Suite prime sur le goût par défaut du détecteur. Le liseré gauche de 3 px est le style officiel des toasts de la Suite (tranquility-core.css, .toast-*)."
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-18T17:33:22.210Z",
+        "reason": "Charte Tranquility Suite (tranquility-core.css) : la Suite prime sur le goût par défaut du détecteur. Faux positif entre les couleurs de l'interface sombre et le papier blanc de la fiche imprimée ; boutons d'accent conformes à la charte, contraste de la charte à examiner pour toute la Suite."
+      }
+    ]
+  }
+}

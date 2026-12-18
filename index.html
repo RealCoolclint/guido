@@ -10,7 +10,7 @@
   img-src 'self' data: https://raw.githubusercontent.com; media-src 'self';">
 <link rel="stylesheet" href="https://realcoolclint.github.io/tranquility-core/tranquility-core.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
-<script>window.APP_VERSION = 'V0.17.12.26';</script>
+<script>window.APP_VERSION = 'V0.18.12.26';</script>
 <title>GUIDO — Fiches plateau</title>
 <style>
 /* Aucun token redéfini : tout passe par tranquility-core.css (valeurs de repli seulement si le CSS distant ne charge pas) */
@@ -31,57 +31,64 @@ aside.panel { overflow-y: auto; padding: 20px 24px; border-right: 1px solid var(
 .drop span { font-size: 12px; color: var(--text-secondary, #94a3b8); }
 .drop .file { margin-top: 10px; font-size: 12px; color: var(--accent, #3b82f6); }
 
-textarea#src { width: 100%; min-height: 300px; resize: vertical; background: var(--bg-tertiary, #1e293b); color: var(--text-primary, #f0f4ff); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 10px; padding: 12px; font-family: 'Lato', sans-serif; font-size: 12.5px; line-height: 1.5; }
-.help { font-size: 11.5px; line-height: 1.6; color: var(--text-secondary, #94a3b8); }
+textarea#src { width: 100%; min-height: 300px; resize: vertical; background: var(--bg-tertiary, #1e293b); color: var(--text-primary, #f0f4ff); border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: var(--radius-md, 10px); padding: 12px; font-family: 'Lato', sans-serif; font-size: 12.5px; line-height: 1.5; }
+.help { font-size: 12px; line-height: 1.6; color: var(--text-secondary, #94a3b8); }
 .help b { color: var(--text-primary, #f0f4ff); }
 
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
-.seg { display: flex; border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: 10px; overflow: hidden; }
+.seg { display: flex; border: 1px solid var(--border, rgba(255,255,255,.08)); border-radius: var(--radius-md, 10px); overflow: hidden; }
 .seg button { background: transparent; color: var(--text-secondary, #94a3b8); border: 0; padding: 8px 12px; font-family: 'Lato', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: var(--transition, 250ms cubic-bezier(0.4,0,0.2,1)); }
-.seg button.on { background: var(--accent, #3b82f6); color: #fff; }
+.seg button.on { background: var(--accent, #3b82f6); color: var(--text-primary, #f0f4ff); }
 .slider { display: flex; align-items: center; gap: 10px; font-size: 12px; }
 .slider input { flex: 1; accent-color: var(--accent, #3b82f6); }
 .slider output { min-width: 48px; text-align: right; font-weight: 700; }
 .check { display: flex; align-items: center; gap: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; }
 .check input { accent-color: var(--accent, #3b82f6); }
 
-.btn-print { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: var(--accent, #3b82f6); color: #fff; font-family: 'Lato', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: var(--transition, 250ms cubic-bezier(0.4,0,0.2,1)); }
+.btn-print { width: 100%; padding: 14px; border: 0; border-radius: var(--radius-md, 10px); background: var(--accent, #3b82f6); color: var(--text-primary, #f0f4ff); font-family: 'Lato', sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: var(--transition, 250ms cubic-bezier(0.4,0,0.2,1)); }
 .btn-print:disabled { opacity: .35; cursor: default; }
 .stats { font-size: 12px; color: var(--text-secondary, #94a3b8); text-transform: uppercase; letter-spacing: 1px; }
+.stats .gap { color: var(--danger, #ef4444); }
 
 main.preview { overflow: auto; padding: 28px; }
 .empty { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-secondary, #94a3b8); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; line-height: 2; }
 #cards { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
 .wrap { position: relative; }
-.wrap .warn { position: absolute; top: -10px; left: -10px; background: var(--warning, #f59e0b); color: #000; font-size: 10px; font-weight: 900; letter-spacing: 1px; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; z-index: 2; }
+.wrap .warn { position: absolute; top: -10px; left: -10px; background: var(--warning, #f59e0b); color: var(--bg-void, #000); font-size: 10px; font-weight: 900; letter-spacing: 1px; padding: 4px 8px; border-radius: var(--radius, 6px); text-transform: uppercase; z-index: 2; }
 
 /* ===== LA FICHE (objet papier : fond blanc assumé, c'est l'impression) ===== */
-.fiche { width: var(--cw); height: var(--ch); background: #fff; color: #111; font-family: 'Lato', sans-serif; font-size: var(--fs, 13pt); line-height: 1.28; padding: 6mm 7mm 5mm; display: flex; flex-direction: column; overflow: hidden; }
-#cards .fiche { box-shadow: 0 8px 30px rgba(0,0,0,.45); border-radius: 3px; }
+.fiche { position: relative; width: var(--cw); height: var(--ch); background: #fff; color: #000; font-family: 'Lato', sans-serif; font-size: var(--fs, 11pt); line-height: 1.28; padding: var(--pt, 6mm) var(--pr, 7mm) var(--pb, 5mm) var(--pl, 7mm); display: flex; flex-direction: column; overflow: hidden; }
+.fiche span, .fiche p, .fiche li, .fiche b, .fiche small { color: inherit; }
+.fiche::before { content: ''; position: absolute; pointer-events: none; top: var(--tw); bottom: var(--tw); left: var(--tw); right: var(--tw); border: .2mm dotted #ccc; }
+.fiche.tape-tb::before { left: 0; right: 0; border-left: 0; border-right: 0; }
+#cards .fiche { box-shadow: var(--shadow-lg, 0 8px 32px rgba(0,0,0,.6)); border-radius: 3px; }
 .fiche.over { outline: 3px solid var(--warning, #f59e0b); }
-.f-head { display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.5pt; text-transform: uppercase; color: #666; border-bottom: .3mm solid #111; padding-bottom: 1.5mm; }
-.f-num { font-size: 15pt; font-weight: 900; color: #111; letter-spacing: 0; }
-.f-num small { font-size: 8pt; color: #888; font-weight: 700; }
+.f-head { display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.5pt; text-transform: uppercase; color: #000; border-bottom: .3mm solid #111; padding-bottom: 1.5mm; }
+.f-num { font-size: 15pt; font-weight: 900; color: #000; letter-spacing: 0; }
+.f-num small { font-size: 8pt; color: #000; font-weight: 700; }
 .f-title { font-size: 1.05em; font-weight: 900; text-transform: uppercase; letter-spacing: .5pt; margin: 2.5mm 0 2mm; line-height: 1.15; }
-.f-title .cont { font-size: 7.5pt; color: #888; letter-spacing: 1pt; margin-left: 2mm; }
+.f-title .cont { font-size: 7.5pt; color: #000; letter-spacing: 1pt; margin-left: 2mm; }
 .f-body { flex: 1; min-height: 0; overflow: hidden; }
 .it { display: flex; gap: 2.2mm; margin-bottom: 2.4mm; }
-.it .n { flex: 0 0 auto; min-width: 6.5mm; font-weight: 900; font-size: .8em; padding-top: .15em; color: #111; }
+.it .n { flex: 0 0 auto; min-width: 6.5mm; font-weight: 900; font-size: .8em; padding-top: .15em; color: #000; }
 .it.q .t { font-weight: 400; }
-.it.txt .t { font-style: italic; color: #333; }
+.it.txt .t { font-style: italic; color: #000; }
 .it.txt .n { visibility: hidden; }
+.it.head .t { font-weight: 900; color: #000; }
+.it.head .n { visibility: hidden; }
 .it.cue { display: block; border: .35mm solid #111; padding: 1.2mm 2mm; font-size: .78em; font-weight: 900; letter-spacing: 1pt; text-transform: uppercase; text-align: center; }
-.f-foot { height: 5mm; display: flex; gap: 3mm; white-space: nowrap; align-items: flex-end; justify-content: space-between; font-size: 7pt; letter-spacing: 1pt; text-transform: uppercase; color: #888; border-top: .2mm solid #ccc; padding-top: 1mm; }
-.f-foot b { color: #111; }
+.f-foot { height: 5mm; display: flex; gap: 3mm; white-space: nowrap; align-items: flex-end; justify-content: space-between; font-size: 7pt; letter-spacing: 1pt; text-transform: uppercase; color: #000; border-top: .2mm solid #ccc; padding-top: 1mm; }
+.f-foot b { color: #000; }
 .f-foot .l { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .f-foot .r { flex: 0 0 auto; }
 
 #measure { position: absolute; left: -10000px; top: 0; visibility: hidden; }
 #print-root { display: none; }
 
-.gdo-toast { position: fixed; bottom: 24px; right: 24px; max-width: 380px; background: var(--bg-elevated, #283548); border: 1px solid var(--border, rgba(255,255,255,.08)); border-left: 3px solid var(--accent, #3b82f6); border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.45; opacity: 0; transform: translateY(12px); transition: var(--transition, 250ms cubic-bezier(0.4,0,0.2,1)); pointer-events: none; z-index: 50; }
+.gdo-toast { position: fixed; bottom: 24px; right: 24px; max-width: 380px; background: var(--bg-elevated, #283548); border: 1px solid var(--border, rgba(255,255,255,.08)); border-left: 3px solid var(--accent, #3b82f6); border-radius: var(--radius-md, 10px); padding: 14px 16px; font-size: 13px; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0; transform: translateY(12px); transition: var(--transition, 250ms cubic-bezier(0.4,0,0.2,1)); pointer-events: none; z-index: 50; }
 .gdo-toast.show { opacity: 1; transform: translateY(0); }
 .gdo-toast.err { border-left-color: var(--danger, #ef4444); }
+.gdo-toast.warn { border-left-color: var(--warning, #f59e0b); }
 .gdo-toast code { font-family: 'Lato', sans-serif; font-weight: 900; letter-spacing: 1px; }
 
 /* ===== IMPRESSION ===== */
@@ -121,6 +128,7 @@ main.preview { overflow: auto; padding: 28px; }
       <textarea id="src" spellcheck="false" placeholder="Le texte du conducteur apparaît ici. Tu peux aussi le coller ou le taper directement."></textarea>
       <div class="help">
         <b># Titre</b> = nouvelle partie (nouvelle fiche) ·
+        <b>## Intertitre</b> = intertitre en gras dans la fiche ·
         <b>! TEXTE</b> = repère d'insert (extrait, jingle) ·
         <b>TITRE : Nom</b> = invité en en-tête ·
         une ligne = une question. Les lignes sans « ? » s'affichent en italique (texte de lancement). Force avec <b>? </b> ou <b>= </b> en début de ligne.
@@ -141,7 +149,14 @@ main.preview { overflow: auto; padding: 28px; }
           <button data-v="one">1 fiche par A4</button>
         </div>
       </div>
-      <div class="slider" style="margin-bottom:8px"><span>TAILLE TEXTE</span><input type="range" id="fs" min="9" max="20" step="0.5" value="13"><output id="fs-o">13 pt</output></div>
+      <div class="row" style="margin-bottom:10px">
+        <div class="seg" id="seg-tape">
+          <button data-v="all" class="on">Scotch 4 côtés</button>
+          <button data-v="tb">Scotch haut et bas</button>
+        </div>
+      </div>
+      <div class="slider" style="margin-bottom:8px"><span>BANDE SCOTCH</span><input type="range" id="tw" min="5" max="20" step="1" value="10"><output id="tw-o">10 mm</output></div>
+      <div class="slider" style="margin-bottom:8px"><span>TAILLE TEXTE</span><input type="range" id="fs" min="9" max="20" step="0.5" value="11"><output id="fs-o">11 pt</output></div>
       <div class="slider" style="margin-bottom:10px"><span>MARGE A4</span><input type="range" id="mg" min="0" max="15" step="1" value="5"><output id="mg-o">5 mm</output></div>
       <label class="check"><input type="checkbox" id="cut" checked> Traits de coupe</label>
     </div>
@@ -149,7 +164,7 @@ main.preview { overflow: auto; padding: 28px; }
     <div>
       <div class="stats" id="stats"></div>
       <button class="btn-print" id="print" disabled style="margin-top:10px">Imprimer / PDF</button>
-      <div class="help" style="margin-top:8px">Les fiches sortent à leur taille réelle (10 × 15 cm), jamais agrandies. Dans la fenêtre d'impression : format A4, échelle 100 % (pas « Ajuster à la page »), marges « Aucune ». Pour un PDF, choisis « Enregistrer au format PDF ».</div>
+      <div class="help" style="margin-top:8px">Les fiches sortent à leur taille réelle (10 × 15 cm), jamais agrandies. Dans la fenêtre d'impression : format A4, échelle 100 % (pas « Ajuster à la page »), marges « Aucune ». Pour un PDF, choisis « Enregistrer au format PDF ». La bande scotch laisse un bord vierge pour fixer la fiche sur la carte.</div>
     </div>
   </aside>
 
@@ -163,26 +178,28 @@ main.preview { overflow: auto; padding: 28px; }
 <div id="print-root"></div>
 <div class="gdo-toast" id="toast"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (() => {
 const $ = (s) => document.querySelector(s);
 $('#ver').textContent = window.APP_VERSION;
 
-const state = { orient: 'portrait', layout: 'fill', fs: 13, margin: 5, cut: true, cards: [] };
+const state = { orient: 'portrait', layout: 'fill', fs: 11, margin: 5, cut: true, cards: [], lastOver: 0, lastPer: 0, lastGap: 0, tape: 'all', tapeW: 10 };
 
 /* ---------- Messages lisibles + codes (GDO-xxx, catalogue : docs/GUIDO_CODES.md) ---------- */
 const CODES = {
   'GDO-401': "Ce type de fichier n'est pas pris en charge. Utilise un Word (.docx) ou un texte (.txt, .md).",
   'GDO-501': "Impossible de lire ce fichier Word. Ouvre-le dans Word, fais « Enregistrer sous » en .docx, puis réessaie.",
   'GDO-502': "Le fichier est lu, mais aucun texte n'y a été trouvé.",
+  'GDO-503': "Des lignes du script manquent sur les fiches. N'imprime pas avant d'avoir vérifié le texte de la zone 2, et signale le problème à l'admin de la Suite.",
   'GDO-402': "Un passage est trop long pour tenir sur une fiche (repéré en orange). Coupe-le en deux lignes ou baisse la taille du texte.",
+  'GDO-403': "Passage à 2 fiches par feuille : avec une marge de plus de 5 mm, 3 fiches ne tiennent plus sur un A4. Redescends la marge à 5 mm pour revenir à 3 fiches.",
   'GDO-601': "Le module de lecture Word ne s'est pas chargé (connexion Internet ?). Tu peux coller le texte du conducteur directement dans la zone 2."
 };
 let toastT;
-function toast(msg, code) {
+function toast(msg, code, level) {
   const t = $('#toast');
-  t.className = 'gdo-toast' + (code ? ' err' : '');
+  t.className = 'gdo-toast' + (level === 'warn' ? ' warn' : (code ? ' err' : ''));
   t.innerHTML = (code ? '<code>' + code + '</code> · ' : '') + esc(msg || CODES[code]);
   requestAnimationFrame(() => t.classList.add('show'));
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 5200);
@@ -226,6 +243,13 @@ async function readDocx(file) {
   return paras;
 }
 
+function headingLevel(style) {
+  const name = String(style || '');
+  const m = name.match(/(heading|titre|title)\s*(\d+)/i);
+  if (m) return +m[2];
+  if (/^(title|titre)$/i.test(name.trim())) return 0;
+  return null;
+}
 function parasToSource(paras, fallbackName) {
   const out = [];
   let i = 0, title = '';
@@ -235,20 +259,45 @@ function parasToSource(paras, fallbackName) {
   }
   out.push('TITRE : ' + (title || fallbackName));
   out.push('');
+  let topLevel = null;
+  for (let j = i; j < paras.length; j++) {
+    const lv = headingLevel(paras[j].style);
+    if (lv !== null && (topLevel === null || lv < topLevel)) topLevel = lv;
+  }
   for (; i < paras.length; i++) {
     const { text, style, bold } = paras[i];
-    const isHeading = /heading|titre|title/i.test(style) || (bold && text.length < 90 && !text.includes('?'));
-    if (isHeading) { out.push(''); out.push('# ' + text); continue; }
-    if (isCue(text)) { out.push('! ' + text); continue; }
-    out.push(text);
+    if (topLevel === null) {
+      if (/heading|titre|title/i.test(style)) { out.push(''); out.push('# ' + text); continue; }
+      if (isCueKeyword(text)) { out.push('! ' + text); continue; }
+      if (bold && text.length < 90 && !text.includes('?')) { out.push(''); out.push('# ' + text); continue; }
+      if (isCueCaps(text)) { out.push('! ' + text); continue; }
+      out.push(shieldLine(text));
+      continue;
+    }
+    const lv = headingLevel(style);
+    if (lv !== null && lv === topLevel) { out.push(''); out.push('# ' + text); continue; }
+    if (lv !== null && lv > topLevel) { out.push('## ' + text); continue; }
+    if (isCueKeyword(text)) { out.push('! ' + text); continue; }
+    if (bold && text.length < 90 && !text.includes('?')) { out.push('## ' + text); continue; }
+    if (isCueCaps(text)) { out.push('! ' + text); continue; }
+    out.push(shieldLine(text));
   }
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
 
-function isCue(t) {
-  if (/^(extrait|insert|sonore|jingle|archive|images?|vid[ée]o|habillage|plateau|générique)\b/i.test(t)) return true;
+function shieldLine(text) {
+  if (/^[#!=?]/.test(text) || /^titre\s*:/i.test(text)) return '= ' + text;
+  return text;
+}
+function isCueKeyword(t) {
+  return /^(extrait|insert|sonore|jingle|archive|images?|vid[ée]o|habillage|plateau|générique)\b/i.test(t);
+}
+function isCueCaps(t) {
   const letters = t.replace(/[^A-Za-zÀ-ÿ]/g, '');
   return letters.length > 3 && t.length < 80 && t === t.toUpperCase();
+}
+function isCue(t) {
+  return isCueKeyword(t) || isCueCaps(t);
 }
 function isQuestion(t) {
   if (t.includes('?')) return true;
@@ -260,13 +309,14 @@ function isQuestion(t) {
 function parseSource(src) {
   const model = { title: '', sections: [] };
   let cur = null, n = 0;
-  const ensure = () => { if (!cur) { cur = { title: 'Lancement', items: [] }; model.sections.push(cur); } };
+  const ensure = () => { if (!cur) { cur = { title: 'Lancement', items: [], explicit: false }; model.sections.push(cur); } };
   for (let line of src.split('\n')) {
     line = line.trim();
     if (!line) continue;
     let m;
     if ((m = line.match(/^titre\s*:\s*(.*)$/i))) { model.title = m[1].trim(); continue; }
-    if (line.startsWith('#')) { cur = { title: line.replace(/^#+\s*/, ''), items: [] }; model.sections.push(cur); continue; }
+    if (line.startsWith('##')) { ensure(); cur.items.push({ type: 'head', text: line.replace(/^##\s*/, '') }); continue; }
+    if (line.startsWith('#')) { cur = { title: line.replace(/^#+\s*/, ''), items: [], explicit: true }; model.sections.push(cur); continue; }
     ensure();
     if (line.startsWith('!')) { cur.items.push({ type: 'cue', text: line.replace(/^!\s*/, '') }); continue; }
     let type;
@@ -275,12 +325,42 @@ function parseSource(src) {
     else type = isQuestion(line) ? 'q' : 'txt';
     cur.items.push(type === 'q' ? { type, text: line, n: ++n } : { type, text: line });
   }
-  model.sections = model.sections.filter((s) => s.items.length);
+  const kept = [];
+  for (const s of model.sections) {
+    if (s.items.length || !kept.length) kept.push(s);
+    else kept[kept.length - 1].items.push({ type: 'head', text: s.title });
+  }
+  model.sections = kept;
   return model;
+}
+function countScriptLines(src) {
+  let n = 0;
+  for (let line of String(src).split('\n')) {
+    line = line.trim();
+    if (line && !/^titre\s*:/i.test(line)) n++;
+  }
+  return n;
+}
+function linesOnCards() {
+  const root = $('#cards');
+  return root.querySelectorAll('.it').length + root.querySelectorAll('.fiche[data-part]').length;
 }
 
 /* ---------- Construction et découpage des fiches ---------- */
 const dims = () => state.orient === 'portrait' ? { w: 100, h: 150 } : { w: 150, h: 100 };
+function applyMetrics(el) {
+  const { w, h } = dims();
+  const tw = state.tapeW;
+  const side = state.tape === 'all' ? Math.max(7, tw) : 7;
+  el.style.setProperty('--cw', w + 'mm');
+  el.style.setProperty('--ch', h + 'mm');
+  el.style.setProperty('--fs', state.fs + 'pt');
+  el.style.setProperty('--pt', Math.max(6, tw) + 'mm');
+  el.style.setProperty('--pb', Math.max(5, tw) + 'mm');
+  el.style.setProperty('--pl', side + 'mm');
+  el.style.setProperty('--pr', side + 'mm');
+  el.style.setProperty('--tw', tw + 'mm');
+}
 
 function itemHTML(it) {
   if (it.type === 'cue') return '<div class="it cue">' + typo(it.text) + '</div>';
@@ -288,7 +368,7 @@ function itemHTML(it) {
 }
 function newCard(meas, title, cont) {
   const c = document.createElement('div');
-  c.className = 'fiche';
+  c.className = 'fiche' + (state.tape === 'tb' ? ' tape-tb' : '');
   c.innerHTML = '<div class="f-head"><span class="who"></span><span class="f-num"></span></div>' +
     '<div class="f-title">' + typo(title) + (cont ? '<span class="cont">(suite)</span>' : '') + '</div>' +
     '<div class="f-body"></div><div class="f-foot"><span class="l"></span><span class="r"></span></div>';
@@ -307,11 +387,11 @@ function overflows(body) {
 function paginate(model) {
   const meas = $('#measure');
   meas.innerHTML = '';
-  const { w, h } = dims();
-  meas.style.setProperty('--cw', w + 'mm'); meas.style.setProperty('--ch', h + 'mm'); meas.style.setProperty('--fs', state.fs + 'pt');
+  applyMetrics(meas);
   const cards = [];
   model.sections.forEach((sec, si) => {
     let card = newCard(meas, sec.title, false), body = card.querySelector('.f-body');
+    if (sec.explicit) card.dataset.part = '1';
     let meta = { el: card, si, over: false };
     for (const it of sec.items) {
       body.insertAdjacentHTML('beforeend', itemHTML(it));
@@ -351,12 +431,12 @@ function render() {
   $('#print').disabled = !has;
   const box = $('#cards'); box.innerHTML = '';
   $('#print-root').innerHTML = '';
-  if (!has) { $('#stats').textContent = ''; state.cards = []; return; }
+  if (!has) { $('#stats').textContent = ''; state.cards = []; state.lastOver = 0; state.lastGap = 0; return; }
 
   const cards = paginate(model);
   state.cards = cards;
   const { w, h } = dims();
-  box.style.setProperty('--cw', w + 'mm'); box.style.setProperty('--ch', h + 'mm'); box.style.setProperty('--fs', state.fs + 'pt');
+  applyMetrics(box);
 
   let overCount = 0;
   cards.forEach((m) => {
@@ -376,7 +456,7 @@ function render() {
   const slots = state.layout === 'one' ? [{ x: R - w, y: mg, w, h }] : (fits(S3) ? S3 : S2);
   const per = slots.length;
   const root = $('#print-root');
-  root.style.setProperty('--cw', w + 'mm'); root.style.setProperty('--ch', h + 'mm'); root.style.setProperty('--fs', state.fs + 'pt');
+  applyMetrics(root);
   let sheet;
   cards.forEach((m, i) => {
     const k = i % per, o = slots[k];
@@ -389,32 +469,58 @@ function render() {
 
   const sheets = Math.ceil(cards.length / per);
   const qs = model.sections.reduce((a, s) => a + s.items.filter((x) => x.type === 'q').length, 0);
-  $('#stats').textContent = cards.length + ' fiche' + (cards.length > 1 ? 's' : '') + ' · ' + qs + ' questions · ' + sheets + ' feuille' + (sheets > 1 ? 's' : '') + ' A4';
-  if (overCount) toast(null, 'GDO-402');
+  const N = countScriptLines($('#src').value);
+  const M = linesOnCards();
+  const proof = N + ' lignes du script → ' + M + ' sur les fiches';
+  let stat = (N === M ? proof : '<span class="gap">' + proof + '</span>') + ' · ' + cards.length + ' fiche' + (cards.length > 1 ? 's' : '') + ' · ' + qs + ' questions · ' + sheets + ' feuille' + (sheets > 1 ? 's' : '') + ' A4';
+  if (state.layout === 'fill' && !fits(S3)) stat += ' · 2 fiches par A4 (marge au-dessus de 5 mm)';
+  $('#stats').innerHTML = stat;
+  if (state.layout === 'fill' && !fits(S3) && state.lastPer === 3) toast(null, 'GDO-403', 'warn');
+  state.lastPer = per;
+  if (overCount > state.lastOver) toast(null, 'GDO-402', 'warn');
+  state.lastOver = overCount;
+  const gap = M - N;
+  if (gap !== 0 && gap !== state.lastGap) toast(null, 'GDO-503');
+  state.lastGap = gap;
 }
 
 let rt;
 const schedule = () => { clearTimeout(rt); rt = setTimeout(() => document.fonts.ready.then(render), 250); };
 
+function normalizeMdHeadings(text) {
+  const marks = [];
+  for (const line of text.split('\n')) {
+    const m = line.match(/^(#{1,6})\s*/);
+    if (m) marks.push(m[1].length);
+  }
+  if (!marks.length) return text;
+  const top = Math.min(...marks);
+  return text.replace(/^(#{1,6})\s*(.*)$/gm, (_, hashes, rest) => (hashes.length === top ? '# ' : '## ') + rest);
+}
+
 /* ---------- Chargement fichier ---------- */
 async function load(file) {
   if (!file) return;
   const name = file.name, base = name.replace(/\.[^.]+$/, '').replace(/^conducteur[\s_-]*(interview[\s_-]*)?/i, '').replace(/[_-]+/g, ' ').trim();
-  let src = null;
+  let src = null, wordMismatch = false;
   if (/\.docx$/i.test(name)) {
     const paras = await readDocx(file);
     if (!paras) return;
     if (!paras.length) { toast(null, 'GDO-502'); return; }
     src = parasToSource(paras, base);
+    const dropLead = paras[0] && /conducteur/i.test(paras[0].text) ? 1 : 0;
+    wordMismatch = countScriptLines(src) !== paras.length - dropLead;
   } else if (/\.(txt|md)$/i.test(name)) {
     const t = await file.text();
     if (!t.trim()) { toast(null, 'GDO-502'); return; }
-    src = /^titre\s*:/im.test(t) ? t : 'TITRE : ' + base + '\n\n' + t.replace(/^#{1,6}\s*/gm, '# ');
+    const body = normalizeMdHeadings(t);
+    src = /^titre\s*:/im.test(body) ? body : 'TITRE : ' + base + '\n\n' + body;
   } else { toast(null, 'GDO-401'); return; }
   $('#src').value = src;
   $('#fname').textContent = name;
   render();
   toast('Conducteur chargé. Vérifie le texte à gauche : chaque modification met les fiches à jour.');
+  if (wordMismatch || state.lastGap) toast(null, 'GDO-503');
 }
 
 const drop = $('#drop');
@@ -434,8 +540,9 @@ function seg(id, key) {
     state[key] = b.dataset.v; schedule();
   });
 }
-seg('#seg-orient', 'orient'); seg('#seg-layout', 'layout');
+seg('#seg-orient', 'orient'); seg('#seg-layout', 'layout'); seg('#seg-tape', 'tape');
 $('#fs').addEventListener('input', (e) => { state.fs = +e.target.value; $('#fs-o').textContent = state.fs + ' pt'; schedule(); });
+$('#tw').addEventListener('input', (e) => { state.tapeW = +e.target.value; $('#tw-o').textContent = state.tapeW + ' mm'; schedule(); });
 $('#mg').addEventListener('input', (e) => { state.margin = +e.target.value; $('#mg-o').textContent = state.margin + ' mm'; schedule(); });
 $('#cut').addEventListener('change', (e) => { state.cut = e.target.checked; schedule(); });
 $('#print').addEventListener('click', () => window.print());
