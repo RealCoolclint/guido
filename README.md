@@ -16,4 +16,4 @@ App web de la Cellule Vidéo de L'Étudiant (dans l'esprit de la Tranquility Sui
 
 ## Statut
 
-V0.17.12.26 — prototype. Codes d'erreur : `docs/GUIDO_CODES.md` (préfixe GDO).
+V0.18.12.26 — prototype. Codes d'erreur : `docs/GUIDO_CODES.md` (préfixe GDO).

@@ -57,31 +57,27 @@ main.preview { overflow: auto; padding: 28px; }
 .wrap .warn { position: absolute; top: -10px; left: -10px; background: var(--warning, #f59e0b); color: var(--bg-void, #000); font-size: 10px; font-weight: 900; letter-spacing: 1px; padding: 4px 8px; border-radius: var(--radius, 6px); text-transform: uppercase; z-index: 2; }
 
 /* ===== LA FICHE (objet papier : fond blanc assumé, c'est l'impression) ===== */
-.fiche { position: relative; width: var(--cw); height: var(--ch); background: #fff; color: #000; font-family: 'Lato', sans-serif; font-size: var(--fs, 11pt); line-height: 1.28; padding: var(--pt, 6mm) var(--pr, 7mm) var(--pb, 5mm) var(--pl, 7mm); display: flex; flex-direction: column; overflow: hidden; }
-.fiche span, .fiche p, .fiche li, .fiche b, .fiche small { color: inherit; }
+.fiche { position: relative; width: var(--cw); height: var(--ch); background: #fff; color: #000; font-family: 'Lato', sans-serif; font-size: var(--fs, 8pt); line-height: 1.15; padding: var(--pt, 6mm) var(--pr, 6mm) var(--pb, 5mm) var(--pl, 6mm); display: flex; flex-direction: column; overflow: hidden; }
+.fiche span, .fiche p, .fiche li, .fiche b, .fiche small { color: inherit; font-size: inherit; font-family: inherit; }
 .fiche::before { content: ''; position: absolute; pointer-events: none; top: var(--tw); bottom: var(--tw); left: var(--tw); right: var(--tw); border: .2mm dotted #ccc; }
 .fiche.tape-tb::before { left: 0; right: 0; border-left: 0; border-right: 0; }
 #cards .fiche { box-shadow: var(--shadow-lg, 0 8px 32px rgba(0,0,0,.6)); border-radius: 3px; }
 .fiche.over { outline: 3px solid var(--warning, #f59e0b); }
-.f-head { display: flex; justify-content: space-between; align-items: center; font-size: 7.5pt; font-weight: 700; letter-spacing: 1.5pt; text-transform: uppercase; color: #000; border-bottom: .3mm solid #111; padding-bottom: 1.5mm; }
-.f-num { font-size: 15pt; font-weight: 900; color: #000; letter-spacing: 0; }
-.f-num small { font-size: 8pt; color: #000; font-weight: 700; }
-.f-title { font-size: 1.05em; font-weight: 900; text-transform: uppercase; letter-spacing: .5pt; margin: 2.5mm 0 2mm; line-height: 1.15; }
-.f-title .cont { font-size: 7.5pt; color: #000; letter-spacing: 1pt; margin-left: 2mm; }
-.f-body { flex: 1; min-height: 0; overflow: hidden; }
-.it { display: flex; gap: 2.2mm; margin-bottom: 2.4mm; }
-.it .n { flex: 0 0 auto; min-width: 6.5mm; font-weight: 900; font-size: .8em; padding-top: .15em; color: #000; }
+.f-head { display: flex; justify-content: space-between; align-items: center; gap: 2mm; font-size: 6pt; font-weight: 700; letter-spacing: 1.5pt; text-transform: uppercase; color: #000; border-bottom: .2mm solid #000; padding-bottom: .8mm; white-space: nowrap; }
+.fiche .who { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fiche .f-num { flex: 0 0 auto; font-size: 7pt; font-weight: 900; color: #000; letter-spacing: 0; }
+.fiche .f-num small { font-size: 6pt; color: #000; font-weight: 700; }
+.f-body { flex: 1; min-height: 0; overflow: hidden; margin-top: 1.5mm; }
+.it { display: flex; gap: 1.8mm; margin-bottom: 1.2mm; }
+.it .n { flex: 0 0 auto; min-width: 5mm; font-weight: 900; font-size: .8em; padding-top: .15em; color: #000; }
 .it.q .t { font-weight: 400; }
-.it.txt .t { font-style: italic; color: #000; }
+.it.txt .t { font-style: italic; color: #000; font-size: .875em; }
 .it.txt .n { visibility: hidden; }
 .it.head .t { font-weight: 900; color: #000; }
 .it.head .n { visibility: hidden; }
 .it.cue { display: block; border: .35mm solid #111; padding: 1.2mm 2mm; font-size: .78em; font-weight: 900; letter-spacing: 1pt; text-transform: uppercase; text-align: center; }
-.f-foot { height: 5mm; display: flex; gap: 3mm; white-space: nowrap; align-items: flex-end; justify-content: space-between; font-size: 7pt; letter-spacing: 1pt; text-transform: uppercase; color: #000; border-top: .2mm solid #ccc; padding-top: 1mm; }
-.f-foot b { color: #000; }
-.f-foot .l { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.f-foot .r { flex: 0 0 auto; }
-
+.it.part { display: block; border-top: .6mm solid #000; padding-top: 1.2mm; margin-top: 1mm; font-weight: 900; text-transform: uppercase; letter-spacing: .5pt; font-size: 1.05em; line-height: 1.15; }
+.f-body > .it.part:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
 #measure { position: absolute; left: -10000px; top: 0; visibility: hidden; }
 #print-root { display: none; }
 
@@ -127,7 +123,7 @@ main.preview { overflow: auto; padding: 28px; }
       <div class="label">2 · Vérifie et ajuste le texte</div>
       <textarea id="src" spellcheck="false" placeholder="Le texte du conducteur apparaît ici. Tu peux aussi le coller ou le taper directement."></textarea>
       <div class="help">
-        <b># Titre</b> = nouvelle partie (nouvelle fiche) ·
+        <b># Titre</b> = nouveau thème (trait de séparation dans le flux) ·
         <b>## Intertitre</b> = intertitre en gras dans la fiche ·
         <b>! TEXTE</b> = repère d'insert (extrait, jingle) ·
         <b>TITRE : Nom</b> = invité en en-tête ·
@@ -155,8 +151,8 @@ main.preview { overflow: auto; padding: 28px; }
           <button data-v="tb">Scotch haut et bas</button>
         </div>
       </div>
-      <div class="slider" style="margin-bottom:8px"><span>BANDE SCOTCH</span><input type="range" id="tw" min="5" max="20" step="1" value="10"><output id="tw-o">10 mm</output></div>
-      <div class="slider" style="margin-bottom:8px"><span>TAILLE TEXTE</span><input type="range" id="fs" min="9" max="20" step="0.5" value="11"><output id="fs-o">11 pt</output></div>
+      <div class="slider" style="margin-bottom:8px"><span>BANDE SCOTCH</span><input type="range" id="tw" min="5" max="20" step="1" value="6"><output id="tw-o">6 mm</output></div>
+      <div class="slider" style="margin-bottom:8px"><span>TAILLE TEXTE</span><input type="range" id="fs" min="7" max="20" step="0.5" value="8"><output id="fs-o">8 pt</output></div>
       <div class="slider" style="margin-bottom:10px"><span>MARGE A4</span><input type="range" id="mg" min="0" max="15" step="1" value="5"><output id="mg-o">5 mm</output></div>
       <label class="check"><input type="checkbox" id="cut" checked> Traits de coupe</label>
     </div>
@@ -184,7 +180,7 @@ main.preview { overflow: auto; padding: 28px; }
 const $ = (s) => document.querySelector(s);
 $('#ver').textContent = window.APP_VERSION;
 
-const state = { orient: 'portrait', layout: 'fill', fs: 11, margin: 5, cut: true, cards: [], lastOver: 0, lastPer: 0, lastGap: 0, tape: 'all', tapeW: 10 };
+const state = { orient: 'portrait', layout: 'fill', fs: 8, margin: 5, cut: true, cards: [], lastOver: 0, lastPer: 0, lastGap: 0, tape: 'all', tapeW: 6 };
 
 /* ---------- Messages lisibles + codes (GDO-xxx, catalogue : docs/GUIDO_CODES.md) ---------- */
 const CODES = {
@@ -342,8 +338,7 @@ function countScriptLines(src) {
   return n;
 }
 function linesOnCards() {
-  const root = $('#cards');
-  return root.querySelectorAll('.it').length + root.querySelectorAll('.fiche[data-part]').length;
+  return $('#cards').querySelectorAll('.it').length;
 }
 
 /* ---------- Construction et découpage des fiches ---------- */
@@ -351,7 +346,7 @@ const dims = () => state.orient === 'portrait' ? { w: 100, h: 150 } : { w: 150, 
 function applyMetrics(el) {
   const { w, h } = dims();
   const tw = state.tapeW;
-  const side = state.tape === 'all' ? Math.max(7, tw) : 7;
+  const side = state.tape === 'all' ? Math.max(6, tw) : 6;
   el.style.setProperty('--cw', w + 'mm');
   el.style.setProperty('--ch', h + 'mm');
   el.style.setProperty('--fs', state.fs + 'pt');
@@ -366,22 +361,21 @@ function itemHTML(it) {
   if (it.type === 'cue') return '<div class="it cue">' + typo(it.text) + '</div>';
   return '<div class="it ' + it.type + '"><span class="n">' + (it.n || '') + '</span><span class="t">' + typo(it.text) + '</span></div>';
 }
-function newCard(meas, title, cont) {
+function newCard(meas) {
   const c = document.createElement('div');
   c.className = 'fiche' + (state.tape === 'tb' ? ' tape-tb' : '');
   c.innerHTML = '<div class="f-head"><span class="who"></span><span class="f-num"></span></div>' +
-    '<div class="f-title">' + typo(title) + (cont ? '<span class="cont">(suite)</span>' : '') + '</div>' +
-    '<div class="f-body"></div><div class="f-foot"><span class="l"></span><span class="r"></span></div>';
+    '<div class="f-body"></div>';
   meas.appendChild(c);
   return c;
 }
 
 // Déborde si le bas du dernier élément dépasse le bas de la zone.
-// Marge de sécurité d'une ligne : l'impression espace les lignes un peu plus que l'écran.
+// Marge de sécurité d'environ une demi-ligne : l'impression espace un peu plus les lignes que l'écran. À valider par un test sur papier.
 function overflows(body) {
   const last = body.lastElementChild; if (!last) return false;
   const b = body.getBoundingClientRect(), l = last.getBoundingClientRect();
-  const safety = state.fs * 1.333 * 1.6; // un peu plus d'une ligne, en px
+  const safety = state.fs * 1.333 * 0.6; // environ une demi-ligne, en px
   return l.bottom > b.top + body.clientHeight - safety;
 }
 function paginate(model) {
@@ -389,35 +383,36 @@ function paginate(model) {
   meas.innerHTML = '';
   applyMetrics(meas);
   const cards = [];
-  model.sections.forEach((sec, si) => {
-    let card = newCard(meas, sec.title, false), body = card.querySelector('.f-body');
-    if (sec.explicit) card.dataset.part = '1';
-    let meta = { el: card, si, over: false };
-    for (const it of sec.items) {
-      body.insertAdjacentHTML('beforeend', itemHTML(it));
-      if (overflows(body)) {
-        if (body.children.length > 1) {
-          const last = body.lastElementChild; body.removeChild(last);
-          cards.push(meta);
-          card = newCard(meas, sec.title, true); body = card.querySelector('.f-body');
-          body.appendChild(last);
-          meta = { el: card, si, over: false };
-        }
-        if (overflows(body)) meta.over = true;
-      }
+  const pieces = [];
+  for (const sec of model.sections) {
+    if (sec.explicit) pieces.push('<div class="it part"><span class="t">' + typo(sec.title) + '</span></div>');
+    for (const it of sec.items) pieces.push(itemHTML(it));
+  }
+  let card = newCard(meas), body = card.querySelector('.f-body');
+  let meta = { el: card, over: false };
+  for (const html of pieces) {
+    body.insertAdjacentHTML('beforeend', html);
+    if (!overflows(body)) continue;
+    const last = body.lastElementChild;
+    const prev = last.previousElementSibling;
+    const withPart = !!(prev && prev.classList.contains('part'));
+    if (body.children.length > (withPart ? 2 : 1)) {
+      body.removeChild(last);
+      if (withPart) body.removeChild(prev);
+      cards.push(meta);
+      card = newCard(meas);
+      body = card.querySelector('.f-body');
+      meta = { el: card, over: false };
+      if (withPart) body.appendChild(prev);
+      body.appendChild(last);
     }
-    cards.push(meta);
-  });
+    if (overflows(body)) meta.over = true;
+  }
+  if (body.children.length) cards.push(meta);
   const total = cards.length, who = model.title || '';
   cards.forEach((m, i) => {
     m.el.querySelector('.who').textContent = who;
     m.el.querySelector('.f-num').innerHTML = String(i + 1).padStart(2, '0') + ' <small>/ ' + String(total).padStart(2, '0') + '</small>';
-    const next = cards[i + 1];
-    const l = m.el.querySelector('.l'), r = m.el.querySelector('.r');
-    if (!next) { l.innerHTML = '<b>Fin du conducteur</b>'; }
-    else if (next.si === m.si) { l.innerHTML = 'Suite : <b>même partie</b>'; }
-    else { l.innerHTML = 'Ensuite : <b>' + esc(model.sections[next.si].title) + '</b>'; }
-    r.textContent = 'L\u2019Étudiant';
     if (m.over) m.el.classList.add('over');
   });
   return cards;

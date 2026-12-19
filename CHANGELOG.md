@@ -12,6 +12,10 @@
 - Fix texte d'aide 12 px
 - Ajout réglages Impeccable versionnés (.impeccable/config.json) : la charte de la Suite prime (Lato, liseré des toasts, contraste papier)
 - Feat deux niveaux de titres (Titre 1 = fiche, Titre 2 et lignes en gras = intertitres dans la fiche ; « ## » dans la zone 2)
+- Changement texte en continu : les thèmes ne forcent plus de nouvelle fiche, séparation nette (trait + titre) dans le flux, titre jamais seul en bas de fiche · Changement en-tête réduit au titre du document et au numéro de fiche, pied « Suite » / « Fin du conducteur »
+- Changement densité : en-tête réduit à une ligne fine, pied de fiche supprimé, interligne et espaces resserrés, taille par défaut 9 pt, bande scotch par défaut 6 mm (objectif 5 à 6 fiches pour un conducteur d'interview)
+- Changement densité (2e passe) : questions à 8 pt par défaut, contexte et lancements à 87,5 % de la taille des questions, côtés à 6 mm minimum, marge de sécurité du découpage réduite à une demi-ligne (à valider sur papier)
+- Fix taille et police des questions : la feuille commune imposait 14,4 px Open Sans aux textes de la fiche (le curseur de taille n'agissait pas sur les questions) ; la fiche reprend sa propre taille et Lato
 
 ## V0.17.12.26 — 17 décembre 2026
 - Feat : dépôt d'un conducteur Word (.docx), .txt ou .md, détection invité, parties et inserts
