@@ -1,5 +1,6 @@
 ## V0.20.12.26 — 20 décembre 2026
 - Feat patch GUIDO · RECTO CURSU dans l'en-tête et icône d'onglet (assets/patch-guido-entete.png, dérivé du patch maître assets/PATCH_Guido.png)
+- Feat ouverture Mercury commune de la Suite (splash et animation d'ouverture, patch animé assets/ambiance-guido.mp4), masquée à l'impression
 
 ## V0.18.12.26 — 18 décembre 2026
 - Fix conformité charte (couleurs et rayons officiels, messages en majuscules)

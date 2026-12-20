@@ -89,11 +89,22 @@ main.preview { overflow: auto; padding: 28px; }
 .gdo-toast.warn { border-left-color: var(--warning, #f59e0b); }
 .gdo-toast code { font-family: 'Lato', sans-serif; font-weight: 900; letter-spacing: 1px; }
 
+/* ===== MERCURY OPENING (repris de tranquility-web-template, comme CODEX) ===== */
+#mercury-opening { position: fixed; inset: 0; background: var(--bg-primary); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 1; }
+#mercury-grid { position: absolute; inset: 0; pointer-events: none; }
+.mercury-center { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#mercury-radar { position: absolute; width: 260px; height: 260px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+#mercury-patch { width: 155px; height: 155px; border-radius: 50%; object-fit: cover; position: relative; z-index: 2; opacity: 0; transform: scale(0.88) rotate(5deg); transition: opacity 1.8s ease, transform 2.5s cubic-bezier(0.16, 1, 0.3, 1); }
+#mercury-patch.visible { opacity: 1; transform: scale(1) rotate(0deg); }
+#mercury-version { display: block; margin-top: 22px; font-family: 'Lato', sans-serif; font-size: 7.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: var(--text-secondary); opacity: 0; transition: opacity 0.5s ease; position: relative; z-index: 2; }
+#mercury-version.visible { opacity: 1; }
+#mercury-flash { position: fixed; inset: 0; background: var(--text-primary); opacity: 0; pointer-events: none; transition: opacity 0.22s ease-in; z-index: 10; }
+
 /* ===== IMPRESSION ===== */
 @page { size: A4 portrait; margin: 0; }
 @media print {
   html, body { background: #fff !important; }
-  .app, .gdo-toast, #measure { display: none !important; }
+  .app, .gdo-toast, #measure, #mercury-opening, #mercury-flash { display: none !important; }
   #print-root { display: block; }
   .sheet { width: 210mm; height: 297mm; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
   .sheet:last-child { page-break-after: auto; break-after: auto; }
@@ -103,6 +114,54 @@ main.preview { overflow: auto; padding: 28px; }
 </style>
 </head>
 <body>
+<div id="mercury-opening">
+  <canvas id="mercury-grid"></canvas>
+  <div class="mercury-center">
+    <svg id="mercury-radar" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="130" r="115" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" stroke-dasharray="722" stroke-dashoffset="722" id="mercury-radar-circle"/>
+    </svg>
+    <video id="mercury-patch" src="assets/ambiance-guido.mp4" autoplay muted playsinline loop></video>
+    <span id="mercury-version"></span>
+  </div>
+</div>
+<div id="mercury-flash"></div>
+<script>
+(function() {
+  const opening = document.getElementById('mercury-opening');
+  const versionEl = document.getElementById('mercury-version');
+  const radarCircle = document.getElementById('mercury-radar-circle');
+  const flash = document.getElementById('mercury-flash');
+  const canvas = document.getElementById('mercury-grid');
+  const ctx = canvas.getContext('2d');
+  if (versionEl) versionEl.textContent = window.APP_VERSION || '';
+  function drawGrid() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const spacing = 28;
+    ctx.fillStyle = 'rgba(255,255,255,0.12)';
+    for (let x = 0; x < canvas.width; x += spacing) {
+      for (let y = 0; y < canvas.height; y += spacing) {
+        ctx.beginPath();
+        ctx.arc(x, y, 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  drawGrid();
+  setTimeout(() => { opening.style.opacity = '1'; }, 180);
+  setTimeout(() => { const patch = document.getElementById('mercury-patch'); if (patch) patch.classList.add('visible'); }, 550);
+  setTimeout(() => { if (versionEl) versionEl.classList.add('visible'); }, 1650);
+  setTimeout(() => { radarCircle.style.transition = 'stroke-dashoffset 1.5s ease'; radarCircle.style.strokeDashoffset = '0'; }, 410);
+  setTimeout(() => { flash.style.opacity = '1'; }, 4000);
+  setTimeout(() => {
+    opening.style.display = 'none';
+    flash.style.transition = 'opacity 0.5s ease-out';
+    flash.style.opacity = '0';
+    if (typeof window.onMercuryComplete === 'function') window.onMercuryComplete();
+  }, 4230);
+})();
+</script>
 <div class="app">
   <header class="top">
     <img class="header-logo" src="assets/patch-guido-entete.png" alt="">
