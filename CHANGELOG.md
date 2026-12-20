@@ -1,3 +1,6 @@
+## V0.20.12.26 — 20 décembre 2026
+- Feat patch GUIDO · RECTO CURSU dans l'en-tête et icône d'onglet (assets/patch-guido-entete.png, dérivé du patch maître assets/PATCH_Guido.png)
+
 ## V0.18.12.26 — 18 décembre 2026
 - Fix conformité charte (couleurs et rayons officiels, messages en majuscules)
 - Fix insert en gras reconnu comme insert

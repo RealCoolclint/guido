@@ -10,8 +10,9 @@
   img-src 'self' data: https://raw.githubusercontent.com; media-src 'self';">
 <link rel="stylesheet" href="https://realcoolclint.github.io/tranquility-core/tranquility-core.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap">
-<script>window.APP_VERSION = 'V0.18.12.26';</script>
+<script>window.APP_VERSION = 'V0.20.12.26';</script>
 <title>GUIDO — Fiches plateau</title>
+<link rel="icon" type="image/png" href="assets/patch-guido-entete.png">
 <style>
 /* Aucun token redéfini : tout passe par tranquility-core.css (valeurs de repli seulement si le CSS distant ne charge pas) */
 * { box-sizing: border-box; }
@@ -21,6 +22,7 @@ header.top { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 16p
 header.top h1 { margin: 0; font-size: 22px; font-weight: 900; letter-spacing: 4px; text-transform: uppercase; }
 header.top .sub { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary, #94a3b8); }
 header.top .ver { margin-left: auto; font-size: 10px; color: var(--text-secondary, #94a3b8); letter-spacing: 1px; }
+header.top .header-logo { align-self: center; }
 
 aside.panel { overflow-y: auto; padding: 20px 24px; border-right: 1px solid var(--border, rgba(255,255,255,.08)); background: var(--bg-secondary, #0f172a); display: flex; flex-direction: column; gap: 18px; }
 .label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-secondary, #94a3b8); margin-bottom: 8px; }
@@ -103,6 +105,7 @@ main.preview { overflow: auto; padding: 28px; }
 <body>
 <div class="app">
   <header class="top">
+    <img class="header-logo" src="assets/patch-guido-entete.png" alt="">
     <h1>GUIDO</h1>
     <div class="sub">Recto cursu · Du conducteur à la fiche plateau 10 × 15</div>
     <div class="ver" id="ver"></div>
